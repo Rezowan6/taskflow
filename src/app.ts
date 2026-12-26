@@ -2,7 +2,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
 
-const app = express();
+export const app = express();
 
 const crosOptions = {
 	origin: ["http://localhost:3000"],
