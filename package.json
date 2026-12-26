@@ -5,6 +5,8 @@
 	"main": "server.js",
 	"scripts": {
 		"dev": "tsx watch src/server.ts",
+		"build": "tsc",
+		"start": "node dist/src/server.js",
 		"check": "biome check",
 		"check:write": "biome check --write",
 		"lint": "biome lint",
