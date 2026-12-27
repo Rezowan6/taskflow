@@ -37,7 +37,11 @@ const startServer = async () => {
 	//? Start HTTP server
 	await listen();
 
-	console.log(`Taskflow Server running at http://localhost:${env.PORT}`);
+	console.log(
+		`[${env.INSTANCE_ID}] Server running at http://${env.HOST}:${env.PORT}`,
+	);
+
+	console.log(`Process ID: ${process.pid}`);
 };
 
 //? 3. Graceful Shutdown
@@ -85,11 +89,12 @@ const shutdown = async (signal: NodeJS.Signals) => {
 	}
 };
 
-//? 4. Handle Shutdown Signals
-process.once("SIGABRT", () => {
+//? Handle Ctrl + C
+process.once("SIGINT", () => {
 	void shutdown("SIGINT");
 });
 
+//? Handle Deployment Shutdown
 process.once("SIGTERM", () => {
 	void shutdown("SIGTERM");
 });

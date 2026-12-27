@@ -1,6 +1,7 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
+import { env } from "./config/env";
 import { getDatabaseHealth } from "./db";
 
 export const app = express();
@@ -11,6 +12,12 @@ const crosOptions = {
 	optionsSuccessStatus: 200,
 };
 app.use(cors(crosOptions));
+
+//? App Server Identity
+app.use((_req, res, next) => {
+	res.setHeader("X-Instance-ID", env.INSTANCE_ID);
+	next();
+});
 
 //? Middlewares
 app.use(cookieParser());
@@ -30,6 +37,8 @@ app.get("/health", (_req: Request, res: Response) => {
 	res.status(200).json({
 		success: true,
 		status: "healthy",
+		instanceId: env.INSTANCE_ID,
+		processId: process.pid,
 		uptime: process.uptime(),
 	});
 });

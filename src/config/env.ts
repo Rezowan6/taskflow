@@ -10,6 +10,8 @@ const envSchema = z.object({
 
 	PORT: z.coerce.number().int().min(1).max(65535).default(9000),
 
+	INSTANCE_ID: z.string().default("local"),
+
 	DATABASE_URL: z.string().url(),
 	AUTH_DATABASE_URL: z.string().url(),
 	ANALYTICS_DATABASE_URL: z.string().url(),
